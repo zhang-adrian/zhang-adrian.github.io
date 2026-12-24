@@ -170,6 +170,7 @@
         @media (max-width: 520px) {
             .gallery { grid-template-columns: 1fr; }
             .row { flex-direction: column; gap: 0; }
+            header { flex-wrap: wrap; gap: 4px 0; } h1 { white-space: nowrap; width: 100%; } nav a:first-child { margin-left: 0; }
             nav a { margin-left: 10px; }
         }
     </style>
@@ -181,48 +182,32 @@
             <h1>Adrian Zhang</h1>
             <nav>
                 <a href="#about">About</a>
-                <a href="#experience">Experience</a>
                 <a href="#projects">Projects</a>
+                <a href="#experience">Experience</a>
                 <a href="Adrian_Zhang_Resume.pdf" target="_blank">Resume</a>
                 <button id="theme" aria-label="Toggle dark mode">◐</button>
             </nav>
         </header>
 
         <p class="links">
-            <a href="#" onclick="navigator.clipboard.writeText('adrianzhangemail@gmail.com'); this.textContent='Copied!'; return false;">adrianzhangemail@gmail.com</a><span class="sep">·</span>
-            <a href="http://linkedin.com/in/zhang-adrian">LinkedIn</a><span class="sep">·</span>
+            <a href="mailto:adrianzhangemail@gmail.com">adrianzhangemail@gmail.com</a><span class="sep">·</span>
+            <a href="https://www.linkedin.com/in/zhang-adrian">LinkedIn</a><span class="sep">·</span>
             <a href="https://www.github.com/zhang-adrian/">GitHub</a><span class="sep">·</span>
-            <a href="https://www.youtube.com/@adrian_zhang">YouTube</a><span class="sep">·</span>
-            <a href="https://x.com/adrian___zhang">X</a><span class="sep">·</span>
-            <a href="https://www.instagram.com/_adrianzhang/">Instagram</a>
+            <a href="https://www.youtube.com/@adrian-zhang">YouTube</a>
         </p>
 
         <main>
             <section id="about" class="intro">
-                <p>First-year Civil Engineering student at the University of Toronto, looking for summer 2027 field roles in water resources, geotechnical, or environmental engineering.</p>
+                <p>First-year Civil Engineering student at the University of Toronto, looking for summer 2027 field work in water, environmental or conservation. Full Ontario G licence.</p>
                 <p>I speak English and Mandarin natively, plus intermediate Japanese and French.</p>
             </section>
-
-            <section id="experience" class="reveal">
-                <h2 class="section-title">Experience</h2>
-                <div class="item reveal">
-                    <div class="row"><span class="item-title">Founder, Debate Team</span><span class="date">2021 – 2022</span></div>
-                    <div class="item-org">Victoria Park Collegiate Institute</div>
-                    <div class="item-desc">Started the school's debate team. Drew 150 students to the first meeting, built an executive team of 5 Parliamentary-style debaters, and kept about 50 active members all year.</div>
-                </div>
-                <div class="item reveal">
-                    <div class="row"><span class="item-title">Executive, Gardening Team</span><span class="date">2021 – 2022</span></div>
-                    <div class="item-org">Victoria Park Collegiate Institute</div>
-                    <div class="item-desc">Designed and built an automatic PVC-pipe watering system, fed by a sprinkler, for the school garden plot.</div>
-                </div>
-                </section>
 
             <section id="projects" class="reveal">
                 <h2 class="section-title">Projects</h2>
                 <div class="item reveal">
-                    <div class="row"><span class="item-title">Robert Street Park Design (APS111)</span><span class="date">Sep 2026 – Now</span></div>
+                    <div class="row"><span class="item-title">Robert Street Park Design (APS111)</span><span class="date">Sep 2026 – Dec 2026</span></div>
                     <div class="item-org">University of Toronto · Team of 6</div>
-                    <div class="item-desc">Collected field data on 3 outdoor site visits (air and surface temperature, light, noise, tree sizes, park use) and compiled it into a shared dataset, earning 88% on the project requirements. Led documentation for all 3 team deliverables. Built 3D models of the existing site and of our team's 3 proposed cooling designs.</div>
+                    <div class="item-desc">Collected field data on 3 outdoor site visits (air and surface temperature, light, noise, tree sizes, park use) and compiled it into a shared dataset. Built 3D models of the existing site and of our team's 3 proposed cooling designs.</div>
                     <div class="gallery">
                         <figure class="wide">
                             <img class="chart-light" src="img/chart-light.png" alt="Chart: surfaces in the sun were 7 to 13 degrees C hotter than the same surfaces in shade" loading="lazy">
@@ -261,6 +246,20 @@
                 </div>
             </section>
 
+            <section id="experience" class="reveal">
+                <h2 class="section-title">Experience</h2>
+                <div class="item reveal">
+                    <div class="row"><span class="item-title">Founder, Debate Team</span><span class="date">2021 – 2022</span></div>
+                    <div class="item-org">Victoria Park Collegiate Institute</div>
+                    <div class="item-desc">Started the school's debate team. Drew 150 students to the first meeting, built an executive team of 5 Parliamentary-style debaters, and kept about 50 active members all year.</div>
+                </div>
+                <div class="item reveal">
+                    <div class="row"><span class="item-title">Executive, Gardening Team</span><span class="date">2021 – 2022</span></div>
+                    <div class="item-org">Victoria Park Collegiate Institute</div>
+                    <div class="item-desc">Designed an automatic PVC-pipe watering system for the school garden and cut the pipes to length.</div>
+                </div>
+            </section>
+
             <section id="certifications" class="reveal">
                 <h2 class="section-title">Certifications</h2>
                 <div class="item reveal">
@@ -296,7 +295,7 @@
         // scroll-reveal, items stagger within their section
         var io = new IntersectionObserver(function (es) {
             es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-        }, { threshold: .12 });
+        }, { threshold: .01 });
         document.querySelectorAll('section').forEach(function (sec) {
             sec.querySelectorAll('.item').forEach(function (it, i) { it.style.setProperty('--d', (i * 0.07) + 's'); });
         });
